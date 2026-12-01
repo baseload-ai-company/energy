@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baseload AI Energy · Power, gas and carbon analytics</title>
+<meta name="description" content="Baseload AI Energy — open, checkable analytics for power, gas and carbon markets, built on public data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Cpath d='M17 4 8 18h7l-2 10 11-15h-7l2-9z' fill='%234fd1c5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/energy.css">
+</head>
+<body>
+<header class="side"><div class="side-in">
+  <a class="brand" href="#home"><span class="dot"></span><span>Baseload AI <b>Energy</b></span></a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <nav id="nav">
+    <a href="#home" data-i="nav.home">Overview</a>
+    <div class="grp" data-i="nav.power">Electricity</div>
+    <div class="sub" data-i="nav.tr">Türkiye</div>
+    <a href="#tr-netload" data-i="nav.trnet">Net load outlook</a>
+    <a href="#tr-daily" data-i="nav.trday">Day-end scorecard</a>
+    <a href="#tr-news" data-i="nav.trnews">Energy news</a>
+    <a href="#tr-archive" data-i="nav.trarc">Archive</a>
+    <div class="sub" data-i="nav.gb">Great Britain (GB)</div>
+    <a href="#gb-analysis" data-i="nav.gbday">Day-end analysis</a>
+    <a href="#gb-outlook" data-i="nav.gbout">Tomorrow's outlook</a>
+    <a href="https://baseload-ai-company.github.io/wind-forecast-log-public/" target="_blank" rel="noopener">GB Wind Lab ↗</a>
+    <div class="grp" data-i="nav.sim">Simulations</div>
+    <a href="#tr-bess" class="lock" data-i="nav.bess">BESS scenarios</a>
+    <a href="#tr-outlook" class="lock" data-i="nav.fva">Forecast vs actual</a>
+    <div class="grp" data-i="nav.gas">Gas</div><span class="soon" data-i="soon">Coming soon</span>
+    <div class="grp" data-i="nav.carbon">Carbon</div><span class="soon" data-i="soon">Coming soon</span>
+    <a href="#access" class="acc" data-i="nav.access">Access code</a>
+  </nav>
+  <div class="side-foot"><button id="lang" class="lang" aria-label="Language">EN · <b>TR</b></button><span class="tier" id="tier">Free</span></div>
+</div></header>
+
+<main id="main">
+<section class="view on" id="home">
+  <div class="hero"><div class="fx" aria-hidden="true"><i class="grid"></i><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="beam"></i></div>
+    <div class="eyebrow" data-i="h.eyebrow">Power · Gas · Carbon — open analytics</div>
+    <h1><span data-i="h.t1">Energy markets,</span> <span class="glow" data-i="h.t2">read plainly.</span></h1>
+    <p class="lead" data-i="h.lead">Every day we turn open market data into a short, checkable reading of what happened and what the next day looks like — Türkiye and Great Britain today, more markets and commodities next.</p>
+    <div class="cta"><a class="btn" href="#tr-netload" data-i="h.cta1">Open today's readings</a><a class="btn ghost" href="#access" data-i="h.cta2">I have an access code</a></div>
+    <div class="kpis" id="live">
+      <div class="kpi"><div class="l" data-i="k.avg">TR day-ahead average</div><div class="v"><span id="k-avg">–</span> <em>TL/MWh</em></div><div class="n" id="k-avg-n"></div></div>
+      <div class="kpi"><div class="l" data-i="k.peak">TR tomorrow's net-load peak</div><div class="v"><span id="k-peak">–</span> <em>MWh</em></div><div class="n" id="k-peak-n"></div></div>
+      <div class="kpi"><div class="l" data-i="k.swing">TR tomorrow's swing</div><div class="v"><span id="k-swing">–</span> <em>MWh</em></div><div class="n" id="k-swing-n"></div></div>
+      <div class="kpi"><div class="l" data-i="k.wind">GB wind log</div><div class="v"><span id="k-wind">–</span> <em data-i="u.days">days</em></div><div class="n" data-i="k.wind.n">locked next-day forecasts</div></div>
+    </div>
+  </div>
+
+  <h2 class="h2" data-i="p.title">Products</h2>
+  <div class="cards">
+    <a class="card prod" href="#tr-netload"><span class="tag">Electricity · TR</span><b data-i="p.tr">Türkiye daily</b><p data-i="p.tr.d">Tomorrow's net-load outlook, yesterday's day-end scorecard and energy news, from EPİAŞ open data.</p><span class="go" data-i="go">Open →</span></a>
+    <a class="card prod" href="#gb-analysis"><span class="tag">Electricity · GB</span><b data-i="p.gb">Great Britain daily</b><p data-i="p.gb.d">The closed day's prices and generation, and tomorrow's wind outlook, from Elexon and NESO data.</p><span class="go" data-i="go">Open →</span></a>
+    <a class="card prod" href="https://baseload-ai-company.github.io/wind-forecast-log-public/" target="_blank" rel="noopener"><span class="tag">Electricity · GB</span><b>GB Wind Lab</b><p data-i="p.wl.d">Seven weather models, twenty wind sites, locked every morning and scored in public against Elexon's own forecast.</p><span class="go" data-i="go">Open →</span></a>
+    <a class="card prod pro" href="#tr-bess"><span class="tag">Pro · TR</span><b data-i="p.bess">BESS scenarios</b><p data-i="p.bess.d">Battery strategy simulation built only on public sources, with the full bibliography.</p><span class="go" data-i="go">Open →</span></a>
+    <div class="card prod soon"><span class="tag">Gas</span><b data-i="p.gas">Gas markets</b><p data-i="p.gas.d">Hub prices, flows and storage.</p><span class="go" data-i="soon">Coming soon</span></div>
+    <div class="card prod soon"><span class="tag">Carbon</span><b data-i="p.carbon">Carbon markets</b><p data-i="p.carbon.d">Emission allowance prices and what moves them.</p><span class="go" data-i="soon">Coming soon</span></div>
+  </div>
+  <p class="foot-note" id="updated"></p>
+</section>
+
+<section class="view" id="access">
+  <h1 class="h1s" data-i="a.title">Access code</h1>
+  <p class="lead" data-i="a.lead">Paid tiers and custom products open with a code. The code unlocks the content in your browser; nothing is sent to a server.</p>
+  <div class="card codebox">
+    <form id="code-form" class="code-row" novalidate>
+      <input id="code" autocomplete="off" spellcheck="false" placeholder="PA-XXXX-XXXX-XXXX" aria-label="Access code">
+      <button class="btn" type="submit" data-i="a.btn">Unlock</button>
+    </form>
+    <p class="msg" id="code-msg"></p>
+    <div class="code-on" id="code-on"><p><span data-i="a.on">Unlocked tier:</span> <b id="code-tier"></b></p><button class="linkbtn" id="code-off" data-i="a.off">Remove code from this browser</button></div>
+  </div>
+</section>
+
+<section class="view" id="moving">
+  <h1 class="h1s" id="mv-title"></h1>
+  <p class="lead" data-i="m.lead">This page is moving to Baseload AI Energy. Until it is rebuilt here, it stays live on the current site.</p>
+  <a class="btn" id="mv-link" target="_blank" rel="noopener" data-i="m.btn">Open the current page ↗</a>
+</section>
+</main>
+
+<footer class="foot"><b>Baseload AI Energy</b> · <span data-i="f.t">Open data from EPİAŞ, Elexon, NESO and Open-Meteo. Not trading advice.</span></footer>
+<script src="assets/energy.js"></script>
+</body>
+</html>
