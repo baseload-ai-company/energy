@@ -82,6 +82,8 @@ nav.tabs .tree{display:none}
 .inline-post .body{font-size:14px}
 @media(min-width:900px){
   .menu-btn{display:none}
+  .chipwrap,.tg-a .seg{display:none}
+  .tg-a{padding-top:0}
   nav.tabs .tree{display:block;margin-top:10px;border-top:1px solid var(--line2);padding-top:6px;overflow-y:auto}
   nav.tabs .tree a{flex-direction:row;height:auto;font-size:13px}
 }
@@ -202,7 +204,7 @@ nav.tabs .tree{display:none}
     var M = MARKETS[S.market], ds = days(), day = ds[S.dayIdx];
     var h = '<div class="fx" aria-hidden="true"><div class="orb" style="width:260px;height:260px;left:-80px;top:-40px;background:rgba(79,209,197,.26)"></div><div class="orb" style="width:220px;height:220px;right:-90px;top:140px;background:rgba(122,167,255,.2);animation-delay:-5s"></div></div>';
     h += '<div class="pad top row between" style="position:relative"><div class="row gap8"><button class="menu-btn" id="menu" aria-label="Open menu">' + ic("menu", 20) + "</button>" + LOGO + '<div class="brand">Baseload AI <span>Energy</span></div></div><button class="pill" id="lang" aria-label="' + t("lang") + '">' + (S.lang === "en" ? 'EN · <b style="color:#e6ebf5">TR</b>' : '<b style="color:#e6ebf5">EN</b> · TR') + "</button></div>";
-    h += '<div class="pad" style="position:relative;margin-top:18px"><a class="chip" href="#/markets"><span class="code">' + M.code + "</span>" + esc(M[S.lang]) + " · " + t("el") + ic("down", 14, 'style="color:#8d9ab5"') + "</a></div>";
+    h += '<div class="pad chipwrap" style="position:relative;margin-top:18px"><a class="chip" href="#/markets"><span class="code">' + M.code + "</span>" + esc(M[S.lang]) + " · " + t("el") + ic("down", 14, 'style="color:#8d9ab5"') + "</a></div>";
     h += '<div class="pad row gap8" style="position:relative;margin-top:16px"><span class="live"></span><span class="eyebrow">' + t("test") + "</span></div>";
     if (!S.feed) { h += '<div class="pad" style="margin-top:24px;color:#8d9ab5;font-size:14px">' + (S.err ? t("fail") : t("loading")) + "</div>"; return h; }
     h += '<div class="pad"><div class="today-grid"><div class="tg-a">';
