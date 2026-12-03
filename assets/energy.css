@@ -48,7 +48,7 @@ h1{font-family:var(--disp);font-size:clamp(34px,5.4vw,64px);line-height:1.05;mar
 .btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(79,209,197,.55)}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
 @property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
 .kpi{border-radius:14px;padding:18px;border:1px solid transparent;background-image:linear-gradient(#111a2e,#111a2e),conic-gradient(from var(--a),transparent 0 60%,#4fd1c5 75%,#7aa7ff 85%,transparent 95%);background-origin:border-box;background-clip:padding-box,border-box;animation:rise .9s cubic-bezier(.2,.7,.2,1) both,spin 5s linear infinite}
 .kpi:nth-child(1){animation-delay:.32s,0s}.kpi:nth-child(2){animation-delay:.42s,-1.25s}.kpi:nth-child(3){animation-delay:.52s,-2.5s}.kpi:nth-child(4){animation-delay:.62s,-3.75s}
 @keyframes spin{to{--a:360deg}}

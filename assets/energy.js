@@ -1,12 +1,10 @@
-/* Baseload AI Energy — shell (phase 1). Reads live data and the encrypted tier bundles from the current
+/* Baseload AI Energy — LIVE: only the content of the daily LinkedIn posts (TR/GB post1, post2, news). Reads live data and the encrypted tier bundles from the current
    power-analytics repo (raw.githubusercontent.com sends Access-Control-Allow-Origin: *), so both sites run in
    parallel on the same data and the same access codes. No external libraries. */
 (function () {
   "use strict";
   var SRC = "https://raw.githubusercontent.com/alibingul-dev/power-analytics/main/";
   var LEGACY = "https://alibingul-dev.github.io/power-analytics/";
-  var WIND = "https://raw.githubusercontent.com/baseload-ai-company/wind-forecast-log-public/main/forecasts/index.json";
-  var TIERS = ["custom", "ultra", "max", "pro"];
   var $ = function (id) { return document.getElementById(id); };
   var lang = "en";
   try { lang = localStorage.getItem("bae-lang") || "en"; } catch (e) {}
@@ -46,7 +44,7 @@
   var NAMES = {};
   Array.prototype.forEach.call(document.querySelectorAll("nav a[href^='#']"), function (a) { NAMES[a.getAttribute("href").slice(1)] = a; });
   function route() {
-    var id = location.hash.slice(1) || "home", view = $(id) ? id : "moving";
+    var id = location.hash.slice(1) || "home"; if (!$(id) && !NAMES[id]) id = "home"; var view = $(id) ? id : "moving";
     Array.prototype.forEach.call(document.querySelectorAll(".view"), function (v) { v.classList.toggle("on", v.id === view); });
     Object.keys(NAMES).forEach(function (k) { NAMES[k].classList.toggle("active", k === id); });
     if (view === "moving") {
@@ -64,7 +62,7 @@
   function fmt(n) { return Math.round(n).toLocaleString("en-GB"); }
   function fmtDay(d) { return new Intl.DateTimeFormat(lang === "tr" ? "tr-TR" : "en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z")); }
   function paintLive() {
-    var d = live.daily, o = live.outlook, w = live.wind;
+    var d = live.daily, o = live.outlook;
     if (d) {
       var avg = (d.figures || []).filter(function (f) { return /average/i.test(f.k); })[0];
       if (avg) { $("k-avg").textContent = avg.v; $("k-avg-n").textContent = (lang === "tr" ? "teslim " : "delivery ") + fmtDay(d.date); }
@@ -73,51 +71,11 @@
       $("k-peak").textContent = fmt(o.v.peak_mwh); $("k-peak-n").textContent = fmtDay(o.k) + " · " + ("0" + o.v.peak_hour).slice(-2) + ":00";
       $("k-swing").textContent = fmt(o.v.peak_mwh - o.v.trough_mwh); $("k-swing-n").textContent = (lang === "tr" ? "dip " : "trough ") + fmt(o.v.trough_mwh) + " MWh";
     }
-    if (w) $("k-wind").textContent = w;
   }
   function getJSON(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   getJSON(SRC + "daily.json").then(function (d) { live.daily = d; paintLive(); }).catch(function () {});
   getJSON(SRC + "outlooks.json").then(function (o) { var k = Object.keys(o).sort().pop(); live.outlook = { k: k, v: o[k] }; paintLive();
     $("updated").textContent = (lang === "tr" ? "Son veri: " : "Latest data: ") + new Date(o[k].published_at).toUTCString().slice(5, 22) + " UTC"; }).catch(function () {});
-  getJSON(WIND).then(function (j) { live.wind = (j.days || []).filter(function (x) { return !x.test; }).length; paintLive(); }).catch(function () {});
-
-  // ---- access code: same encrypted bundles and codes as the current site (PBKDF2 + AES-GCM, in the browser) ----
-  var b64 = function (s) { return Uint8Array.from(atob(s), function (c) { return c.charCodeAt(0); }); };
-  async function tierOf(code) {
-    var te = new TextEncoder(), sub = crypto.subtle, wk = null, salt = null, any = false;
-    for (var i = 0; i < TIERS.length; i++) {
-      var B; try { B = await getJSON(SRC + TIERS[i] + ".bundle.json"); any = true; } catch (e) { continue; }
-      if (!wk || salt !== B.kdf.salt) {
-        salt = B.kdf.salt;
-        var base = await sub.importKey("raw", te.encode(code), "PBKDF2", false, ["deriveKey"]);
-        wk = await sub.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64(B.kdf.salt), iterations: B.kdf.iter }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
-      }
-      for (var j = 0; j < B.keys.length; j++) {
-        try { await sub.decrypt({ name: "AES-GCM", iv: b64(B.keys[j].iv) }, wk, b64(B.keys[j].ct)); return TIERS[i]; } catch (e) {}
-      }
-    }
-    if (!any) throw new Error("down");
-    return null;
-  }
-  function paintTier(tr) {
-    var n = tr ? tr.charAt(0).toUpperCase() + tr.slice(1) : "Free";
-    $("tier").textContent = n; $("code-tier").textContent = n;
-    document.documentElement.classList.toggle("has-code", !!tr);
-    document.documentElement.dataset.tier = tr || "free";
-  }
-  try { paintTier(localStorage.getItem("bae-tier")); } catch (e) {}
-  $("code-form").addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var code = $("code").value.trim().toUpperCase(), msg = $("code-msg");
-    if (!code) return;
-    msg.className = "msg"; msg.textContent = lang === "tr" ? "Kontrol ediliyor…" : "Checking…";
-    tierOf(code).then(function (tr) {
-      if (!tr) { msg.textContent = lang === "tr" ? "Bu kod bir katman açmıyor." : "This code does not open a tier."; return; }
-      try { localStorage.setItem("bae-code", code); localStorage.setItem("bae-tier", tr); } catch (e) {}
-      msg.className = "msg ok"; msg.textContent = ""; paintTier(tr);
-    }).catch(function () { msg.textContent = lang === "tr" ? "Şu an kontrol edilemiyor, sonra tekrar dene." : "Cannot check right now, try again later."; });
-  });
-  $("code-off").onclick = function () { try { localStorage.removeItem("bae-code"); localStorage.removeItem("bae-tier"); } catch (e) {} paintTier(null); $("code").value = ""; };
 
   // ---- menu + language ----
   $("burger").onclick = function () { var o = $("nav").classList.toggle("open"); this.setAttribute("aria-expanded", o); };
