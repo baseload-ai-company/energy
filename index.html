@@ -2,62 +2,318 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Baseload AI Energy · Power, gas and carbon analytics</title>
-<meta name="description" content="Baseload AI Energy — open, checkable analytics for power, gas and carbon markets, built on public data.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%237aa7ff'/%3E%3Cstop offset='1' stop-color='%234fd1c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%230b1220'/%3E%3Cg fill='url%28%23g%29'%3E%3Crect x='82' y='300' width='54' height='102' rx='14' opacity='.5'/%3E%3Crect x='156' y='240' width='54' height='162' rx='14' opacity='.65'/%3E%3Crect x='230' y='184' width='54' height='218' rx='14' opacity='.82'/%3E%3Crect x='304' y='140' width='54' height='262' rx='14'/%3E%3Crect x='378' y='222' width='54' height='180' rx='14' opacity='.65'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070d19">
+<meta name="description" content="Baseload AI Energy — daily, checkable readings of power markets from open data: tomorrow's outlook, yesterday's scorecard and energy news.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%237aa7ff'/%3E%3Cstop offset='1' stop-color='%234fd1c5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%230b1220'/%3E%3Cg fill='url(%23g)'%3E%3Crect x='82' y='300' width='54' height='102' rx='14' opacity='.5'/%3E%3Crect x='156' y='240' width='54' height='162' rx='14' opacity='.65'/%3E%3Crect x='230' y='184' width='54' height='218' rx='14' opacity='.82'/%3E%3Crect x='304' y='140' width='54' height='262' rx='14'/%3E%3Crect x='378' y='222' width='54' height='180' rx='14' opacity='.65'/%3E%3C/g%3E%3C/svg%3E">
+<title>Baseload AI Energy · Daily power market readings</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/energy.css">
+<style>
+:root{--bg:#070d19;--panel:#111a2e;--panel2:#16213a;--line:#24314f;--line2:#1c2842;--text:#e6ebf5;--mute:#8d9ab5;--teal:#4fd1c5;--blue:#7aa7ff;--amber:#f6ad55;--green:#68d391;--disp:"Space Grotesk",Inter,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:#04080f;color:var(--text);font-family:Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}button{font:inherit;color:inherit}
+.app{position:relative;max-width:480px;min-height:100vh;margin:0 auto;background:var(--bg);overflow:hidden;padding-bottom:120px}
+@media(min-width:600px){.app{border-left:1px solid var(--line2);border-right:1px solid var(--line2)}}
+.fx{position:absolute;inset:0 0 auto 0;height:520px;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(48px);animation:drift 14s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(18px,-14px)}}
+.sweep{position:absolute;top:0;left:0;width:40%;height:1px;background:linear-gradient(90deg,transparent,var(--teal),transparent);animation:sweep 6s ease-in-out infinite}
+@keyframes sweep{0%{transform:translateX(-120%)}100%{transform:translateX(260%)}}
+.live{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);animation:breathe 2.8s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.45}}
+.view{animation:fade .25s ease-out}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.orb,.sweep,.live,.view{animation:none}}
+.pad{padding:0 22px}.top{padding-top:max(22px,env(safe-area-inset-top))}
+.row{display:flex;align-items:center}.between{justify-content:space-between}.gap8{gap:8px}.gap12{gap:12px}
+.brand{font-weight:600;font-size:16px}.brand span{color:var(--teal)}
+.pill{height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:rgba(17,26,46,.75);color:var(--mute);font-size:12px;cursor:pointer}
+.chip{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 6px;border-radius:999px;background:rgba(17,26,46,.8);border:1px solid var(--line);color:var(--text);font-size:13px;font-weight:600}
+.code{width:26px;height:26px;border-radius:50%;background:rgba(79,209,197,.16);color:var(--teal);font:700 10px ui-monospace,monospace;display:flex;align-items:center;justify-content:center}
+.eyebrow{font:500 11px ui-monospace,monospace;letter-spacing:1.6px;color:var(--teal);text-transform:uppercase}
+.card{border-radius:20px;background:var(--panel);border:1px solid var(--line2)}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:18px;background:linear-gradient(160deg,rgba(22,33,58,.95),rgba(13,21,38,.95));border:1px solid var(--line)}
+.ibtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text)}
+.ibtn[disabled]{opacity:.35;cursor:default}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:#0d1526;border:1px solid var(--line2)}
+.seg button{height:42px;border:0;border-radius:12px;background:transparent;color:var(--mute);font-weight:600;font-size:12px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.seg button[aria-selected=true]{background:var(--panel2);color:var(--text);box-shadow:inset 0 -2px 0 var(--teal),0 0 18px rgba(79,209,197,.15)}
+.pcard{display:block;padding:14px 16px;border-radius:18px;background:rgba(17,26,46,.85);border:1px solid var(--line2);color:var(--text);transition:border-color .2s,transform .2s}
+.pcard:active{transform:scale(.99)}.pcard:hover{border-color:var(--line)}
+.k{font-size:11px;color:var(--mute)}.t{font-size:14px;font-weight:600;line-height:1.4;margin-top:6px}.cta{font-size:12px;color:var(--teal);margin-top:8px}
+.thumb{width:100%;border-radius:14px;margin-top:12px;display:block;border:1px solid var(--line2)}
+.h1{font:600 20px/1.3 var(--disp);letter-spacing:-.2px;margin:18px 0 0}
+.media{margin-top:16px;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 32px rgba(79,209,197,.12);background:#0b1220}
+.media video{display:block;width:100%;height:auto}
+.body{margin-top:20px;font-size:14px;line-height:1.6;color:#d3dae8}.body p{margin:0 0 14px;white-space:pre-line}
+details{margin-top:4px;border-radius:16px;background:var(--panel);border:1px solid var(--line2);padding:14px 16px}
+summary{cursor:pointer;list-style:none;font-size:13px;font-weight:600;display:flex;justify-content:space-between}summary::-webkit-details-marker{display:none}
+details div{margin-top:10px;font-size:12px;line-height:1.6;color:var(--mute);white-space:pre-line}
+.lbtn{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:14px;border:1px solid var(--line);color:var(--text);font-size:13px;font-weight:600}
+.note{font-size:11px;color:var(--mute);margin-top:14px}
+nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));width:min(452px,calc(100% - 28px));height:64px;border-radius:22px;background:rgba(13,21,38,.88);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:grid;grid-template-columns:repeat(4,1fr);z-index:10}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mute);font-size:11px}
+nav.tabs a[aria-current=page]{color:var(--teal);font-weight:600}
+.mrow{display:flex;align-items:center;gap:12px;padding:10px 6px 10px 14px;border-radius:16px;background:rgba(17,26,46,.8);border:1px solid var(--line2)}
+.mrow button.sel{flex:1;display:flex;align-items:center;gap:12px;min-height:44px;background:none;border:0;text-align:left;cursor:pointer;padding:0}
+.live-b{font-size:11px;color:var(--green);border:1px solid rgba(104,211,145,.35);border-radius:999px;padding:2px 8px}
+.sec{font:500 11px ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--mute);margin:20px 0 10px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tags button{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:12px;cursor:pointer}
+.tags button[aria-pressed=true]{background:rgba(79,209,197,.14);color:var(--teal);border-color:rgba(79,209,197,.5)}
+.ncard{padding:14px 16px;border-radius:18px;background:var(--panel);border:1px solid var(--line2)}
+.empty{padding:16px;border-radius:16px;border:1px dashed var(--line);font-size:13px;color:var(--mute)}
+.input{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.input input{flex:1;background:none;border:0;outline:none;color:var(--text);font:14px Inter,sans-serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+
+.menu-btn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:rgba(17,26,46,.75);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text)}
+.drawer{position:fixed;inset:0;z-index:30;display:none}.drawer.open{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(4,8,15,.6);backdrop-filter:blur(2px)}
+.drawer .panel{position:absolute;top:0;bottom:0;left:0;width:min(300px,82vw);background:#0b1220;border-right:1px solid var(--line);padding:max(22px,env(safe-area-inset-top)) 14px 24px;overflow-y:auto;animation:slide .22s ease-out}
+@keyframes slide{from{transform:translateX(-100%)}}
+.tree .mk-h{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--text);margin:16px 8px 6px}
+.tree .grp{font:500 11px ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--teal);margin:6px 8px 4px}
+.tree a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;color:var(--mute);font-size:14px}
+.tree a:hover{background:var(--panel);color:var(--text)}.tree a.on{color:var(--text);background:linear-gradient(90deg,rgba(79,209,197,.14),transparent);box-shadow:inset 2px 0 0 var(--teal)}
+.tree .soon{font-size:12px;color:var(--mute);opacity:.6;padding:4px 12px}
+nav.tabs .tree{display:none}
+.inline-post .body{font-size:14px}
+@media(min-width:900px){
+  .menu-btn{display:none}
+  nav.tabs .tree{display:block;margin-top:10px;border-top:1px solid var(--line2);padding-top:6px;overflow-y:auto}
+  nav.tabs .tree a{flex-direction:row;height:auto;font-size:13px}
+}
+/* ---- desktop layout (>= 900px): side menu, full width, post = animation left / text right ---- */
+@media(min-width:900px){
+  body{background:var(--bg)}
+  .app{max-width:none;margin:0 0 0 240px;border:0;padding-bottom:48px}
+  .pad{padding:0 clamp(28px,4vw,64px)}
+  nav.tabs{left:0;top:0;bottom:0;transform:none;width:240px;height:auto;border-radius:0;border:0;border-right:1px solid var(--line2);background:#0b1220;
+    display:flex;flex-direction:column;justify-content:flex-start;gap:4px;padding:96px 14px 20px}
+  nav.tabs:before{content:"Baseload AI Energy";position:absolute;top:30px;left:24px;font-weight:600;font-size:16px;color:var(--text)}
+  nav.tabs a{flex-direction:row;justify-content:flex-start;gap:12px;height:44px;padding:0 14px;border-radius:12px;font-size:14px}
+  nav.tabs a[aria-current=page]{background:linear-gradient(90deg,rgba(79,209,197,.14),transparent);box-shadow:inset 2px 0 0 var(--teal)}
+  .top .brand,.top>.row>svg{display:none}
+  .wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+  .wide .media{position:sticky;top:24px;margin-top:0}
+  .today-grid{display:grid;grid-template-columns:minmax(320px,460px) minmax(0,1fr);grid-template-areas:'a b' 'c b';column-gap:36px;align-items:start}.tg-a{grid-area:a}.tg-b{grid-area:b;position:sticky;top:24px}.tg-c{grid-area:c}
+  .ncards{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+  .mk{max-width:720px}
+  .fx{height:640px}
+}
+</style>
 </head>
 <body>
-<header class="side"><div class="side-in">
-  <a class="brand" href="#home"><span class="dot"></span><span>Baseload AI <b>Energy</b></span></a>
-  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-  <nav id="nav">
-    <a href="#home" data-i="nav.home">Overview</a>
-    <div class="grp" data-i="nav.power">Electricity</div>
-    <div class="sub" data-i="nav.tr">Türkiye</div>
-    <a href="#tr-netload" data-i="nav.trnet">Net load outlook</a>
-    <a href="#tr-daily" data-i="nav.trday">Day-end scorecard</a>
-    <a href="#tr-news" data-i="nav.trnews">Energy news</a>
-    <div class="sub" data-i="nav.gb">Great Britain (GB)</div>
-    <a href="#gb-analysis" data-i="nav.gbday">Day-end analysis</a>
-    <a href="#gb-outlook" data-i="nav.gbout">Tomorrow's outlook</a>
-  </nav>
-  <div class="side-foot"><button id="lang" class="lang" aria-label="Language">EN · <b>TR</b></button></div>
-</div></header>
+<div class="app" id="app"></div>
+<nav class="tabs" id="tabs" aria-label="Main"></nav>
+<script>
+(function () {
+  "use strict";
+  var BASE = "https://alibingul-dev.github.io/power-analytics/";
+  var $app = document.getElementById("app"), $tabs = document.getElementById("tabs");
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var S = { lang: ls("bae-lang") || "en", market: ls("bae-market") || "tr", seg: "d1", dayIdx: 0, frame: "near", tag: "All",
+            pins: (ls("bae-pins") || "tr").split(",").filter(Boolean), feed: null, book: null, err: null };
+  var MARKETS = { tr: { code: "TR", en: "Türkiye", tr: "Türkiye", region: "Europe", src: "EPİAŞ" },
+                  gb: { code: "GB", en: "Great Britain", tr: "Büyük Britanya", region: "Europe", src: "Elexon · NESO" } };
+  var KIND = { tr: { dm1: "post1", d1: "post2", news: "news" }, gb: { dm1: "gb_post1", d1: "gb_post2", news: null } };
+  var L = {
+    en: { today: "Today", markets: "Markets", news: "News", account: "Account", y: "D-1 · Yesterday", tm: "D+1 · Tomorrow", pub: "Publication day",
+      read: "Read →", none: "No post for this on this day.", back: "Back", method: "Method", li: "View the post on LinkedIn", disc: "Descriptive analysis of published data. Not trading advice.",
+      mk_sub: "Pick the market Today shows. Pinned ones stay on top.", search: "Search a country or market", pinned: "Pinned", more: "New markets are added one at a time as their open data is connected.",
+      el: "Electricity", gas: "Gas", carbon: "Carbon", soon: "soon", live: "Live", news_sub: "one sentence each", near: "Near", mid: "Mid", long: "Long",
+      near_s: "to 3 months", mid_s: "3 months–2 years", long_s: "2 years +", all: "All", nonews: "No news with this tag in this time frame.", overlaps: "Overlaps",
+      up: "↑ price pressure", down: "↓ price pressure", flat: "→ neutral", lang: "Language", acc_code: "Access code", acc_soon: "Paid tiers open with a code. Coming to the app.",
+      about: "Built on open data from EPİAŞ, Elexon, NESO and Open-Meteo.", loading: "Loading today's readings…", fail: "Could not load the readings. Check your connection and pull to refresh.",
+      tomorrow: "Tomorrow", latest: "No new post this day. Latest one, published", allnews: "All news →", test: "Live · daily readings" },
+    tr: { today: "Bugün", markets: "Piyasalar", news: "Haberler", account: "Hesap", y: "G-1 · Dün", tm: "G+1 · Yarın", pub: "Yayın günü",
+      read: "Oku →", none: "Bu gün için bu post yok.", back: "Geri", method: "Yöntem", li: "Postu LinkedIn'de aç", disc: "Yayımlanmış verinin betimleyici analizidir. Yatırım tavsiyesi değildir.",
+      mk_sub: "Bugün ekranının göstereceği piyasayı seç. Sabitlenenler üstte kalır.", search: "Ülke veya piyasa ara", pinned: "Sabitlenen", more: "Yeni piyasalar açık verileri bağlandıkça tek tek eklenir.",
+      el: "Elektrik", gas: "Gaz", carbon: "Karbon", soon: "yakında", live: "Canlı", news_sub: "her biri tek cümle", near: "Yakın", mid: "Orta", long: "Uzun",
+      near_s: "3 aya kadar", mid_s: "3 ay–2 yıl", long_s: "2 yıl +", all: "Tümü", nonews: "Bu zaman diliminde bu etiketle haber yok.", overlaps: "Kapsadığı dönem",
+      up: "↑ fiyat baskısı", down: "↓ fiyat baskısı", flat: "→ nötr", lang: "Dil", acc_code: "Erişim kodu", acc_soon: "Ücretli katmanlar kodla açılır. Uygulamaya geliyor.",
+      about: "EPİAŞ, Elexon, NESO ve Open-Meteo açık verisiyle yapıldı.", loading: "Bugünün okumaları yükleniyor…", fail: "Okumalar yüklenemedi. Bağlantını kontrol et ve yenile.",
+      tomorrow: "Yarın", latest: "Bu gün yeni post yok. En son yayımlanan:", allnews: "Tüm haberler →", test: "Canlı · günlük okumalar" } };
+  function t(k) { return L[S.lang][k] || L.en[k] || k; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var MON = { en: ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], tr: ["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"] };
+  function fmtDay(d, wd) { return new Intl.DateTimeFormat(S.lang === "tr" ? "tr-TR" : "en-GB", { weekday: wd ? "short" : undefined, day: "numeric", month: "short", year: wd ? "numeric" : undefined, timeZone: "UTC" }).format(new Date(d + "T00:00:00Z")); }
+  var I = {
+    today: '<path d="M4 11l8-7 8 7v9H4z"/>', markets: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+    news: '<path d="M5 5h14v14H5zM8 9h8M8 13h8M8 17h5"/>', account: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    left: '<path d="M15 6l-6 6 6 6"/>', right: '<path d="M9 6l6 6-6 6"/>', down: '<path d="M6 9l6 6 6-6"/>', ext: '<path d="M7 17L17 7M9 7h8v8"/>',
+    star: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>' };
+  function ic(n, s, extra) { return '<svg width="' + (s || 20) + '" height="' + (s || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" ' + (extra || "") + ">" + I[n] + "</svg>"; }
+  var LOGO = '<svg width="30" height="30" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7aa7ff"/><stop offset="1" stop-color="#4fd1c5"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#0b1220" stroke="#24314f" stroke-width="12"/><g fill="url(#lg)"><rect x="82" y="300" width="54" height="102" rx="14" opacity=".5"/><rect x="156" y="240" width="54" height="162" rx="14" opacity=".65"/><rect x="230" y="184" width="54" height="218" rx="14" opacity=".82"/><rect x="304" y="140" width="54" height="262" rx="14"/><rect x="378" y="222" width="54" height="180" rx="14" opacity=".65"/></g></svg>';
 
-<main id="main">
-<section class="view on" id="home">
-  <div class="hero"><div class="fx" aria-hidden="true"><i class="grid"></i><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="beam"></i></div>
-    <div class="eyebrow" data-i="h.eyebrow">Power · Gas · Carbon — open analytics</div>
-    <h1><span data-i="h.t1">Energy markets,</span> <span class="glow" data-i="h.t2">read plainly.</span></h1>
-    <p class="lead" data-i="h.lead">Every day we turn open market data into a short, checkable reading of what happened and what the next day looks like — Türkiye and Great Britain today, more markets and commodities next.</p>
-    <div class="cta"><a class="btn" href="#tr-netload" data-i="h.cta1">Open today's readings</a></div>
-    <div class="kpis" id="live">
-      <div class="kpi"><div class="l" data-i="k.avg">TR day-ahead average</div><div class="v"><span id="k-avg">–</span> <em>TL/MWh</em></div><div class="n" id="k-avg-n"></div></div>
-      <div class="kpi"><div class="l" data-i="k.peak">TR tomorrow's net-load peak</div><div class="v"><span id="k-peak">–</span> <em>MWh</em></div><div class="n" id="k-peak-n"></div></div>
-      <div class="kpi"><div class="l" data-i="k.swing">TR tomorrow's swing</div><div class="v"><span id="k-swing">–</span> <em>MWh</em></div><div class="n" id="k-swing-n"></div></div>
-    </div>
-  </div>
+  // ---- data ----
+  function getJSON(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+  Promise.all([getJSON(BASE + "feed.json"), getJSON(BASE + "news-book.json").catch(function () { return null; })])
+    .then(function (r) { S.feed = r[0].items || []; S.book = r[1]; render(); })
+    .catch(function (e) { S.err = e; render(); });
+  function items() { return (S.feed || []).filter(function (i) { return i.country === S.market; }); }
+  function days() { var o = {}; items().forEach(function (i) { o[i.day] = 1; }); return Object.keys(o).sort().reverse(); }
+  function postOf(day, seg) { var k = KIND[S.market][seg]; if (!k) return null;
+    var c = items().filter(function (i) { return i.kind === k && i.day <= day; }).sort(function (a, b) { return a.day < b.day ? 1 : -1; });
+    return c[0] || null; }
+  function txt(p) { return (S.lang === "tr" && p.text_tr) || p.text || ""; }
+  function med(p) { return (S.lang === "tr" && p.media_tr) || p.media || null; }
+  function title(s) { return s.toLocaleLowerCase(S.lang === "tr" ? "tr-TR" : "en-GB").replace(/(^|\s)(\S)/g, function (m, a, c) { return a + c.toLocaleUpperCase(S.lang === "tr" ? "tr-TR" : "en-GB"); }); }
+  function parse(text) {
+    var lines = text.split("\n"), hook = (lines[1] || "").trim(), body = lines.slice(2).join("\n");
+    body = body.replace(/\n#\S[\s\S]*$/, "").trim();
+    body = body.replace(/\n+(Descriptive analysis|Yayımlanmış veri|Yayımlanmış verilerin)[\s\S]*$/, "").trim();
+    var meth = "", m = body.match(/\n+(METHOD|YÖNTEM|SOURCES|KAYNAKLAR)\n([\s\S]*)$/);
+    if (m) { meth = m[2].trim(); body = body.slice(0, m.index); }
+    var s = body.match(/\n+(Source|Kaynak): [\s\S]*$/);
+    if (s) { meth = (meth ? meth + "\n\n" : "") + s[0].trim(); body = body.slice(0, s.index); }
+    return { hook: hook, body: body.trim(), meth: meth };
+  }
 
-  <h2 class="h2" data-i="p.title">Products</h2>
-  <div class="cards">
-    <a class="card prod" href="#tr-netload"><span class="tag">Electricity · TR</span><b data-i="p.tr">Türkiye daily</b><p data-i="p.tr.d">Tomorrow's net-load outlook, yesterday's day-end scorecard and energy news, from EPİAŞ open data.</p><span class="go" data-i="go">Open →</span></a>
-    <a class="card prod" href="#gb-analysis"><span class="tag">Electricity · GB</span><b data-i="p.gb">Great Britain daily</b><p data-i="p.gb.d">The closed day's prices and generation, and tomorrow's wind outlook, from Elexon and NESO data.</p><span class="go" data-i="go">Open →</span></a>
-  </div>
-  <p class="foot-note" id="updated"></p>
-</section>
+  // ---- left menu (drawer on phone, sidebar on desktop) ----
+  function tree() {
+    var keys = Object.keys(MARKETS).sort(function (a, b) { return (S.pins.indexOf(a) < 0) - (S.pins.indexOf(b) < 0); });
+    var cur = location.hash.replace(/^#\/?/, "");
+    var h = '<div class="tree"><div class="grp">' + t("el") + "</div>";
+    keys.forEach(function (k) { var m = MARKETS[k], sel = k === S.market && (cur === "" );
+      h += '<div class="mk-h"><span class="code">' + m.code + "</span>" + esc(m[S.lang]) + "</div>";
+      [["d1", t("tm")], ["dm1", t("y")], ["news", t("news")]].forEach(function (s) { if (!KIND[k][s[0]]) return;
+        h += '<a href="#/go/' + k + "/" + s[0] + '"' + (sel && S.seg === s[0] ? ' class="on"' : "") + ">" + s[1] + "</a>"; });
+      if (k === "gb") h += '<a href="https://baseload-ai-company.github.io/wind-forecast-log-public/" target="_blank" rel="noopener">Wind Lab ↗</a>';
+    });
+    h += '<div class="grp" style="margin-top:16px">' + t("gas") + '</div><div class="soon">' + t("soon") + '</div><div class="grp">' + t("carbon") + '</div><div class="soon">' + t("soon") + "</div>";
+    return h + "</div>";
+  }
+  var $drawer = document.createElement("div"); $drawer.className = "drawer"; document.body.appendChild($drawer);
+  function openDrawer() { $drawer.innerHTML = '<div class="scrim" id="scrim"></div><div class="panel" role="dialog" aria-label="Menu"><div class="row between" style="margin-bottom:8px"><div class="row gap8">' + LOGO + '<div class="brand">Baseload AI <span>Energy</span></div></div><button class="ibtn" id="dclose" aria-label="Close menu" style="border:0">' + ic("left", 18) + "</button></div>" + tree() + "</div>";
+    $drawer.classList.add("open"); document.getElementById("scrim").onclick = closeDrawer; document.getElementById("dclose").onclick = closeDrawer;
+    $drawer.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", closeDrawer); }); }
+  function closeDrawer() { $drawer.classList.remove("open"); }
+  I.menu = '<path d="M4 7h16M4 12h16M4 17h16"/>';
 
-<section class="view" id="moving">
-  <h1 class="h1s" id="mv-title"></h1>
-  <p class="lead" data-i="m.lead">This page is moving to Baseload AI Energy. Until it is rebuilt here, it stays live on the current site.</p>
-  <a class="btn" id="mv-link" target="_blank" rel="noopener" data-i="m.btn">Open the current page ↗</a>
-</section>
-</main>
+  // ---- views ----
+  function tabs(cur) {
+    $tabs.innerHTML = [["today", "#/"], ["markets", "#/markets"], ["news", "#/news"], ["account", "#/account"]].map(function (x) {
+      return '<a href="' + x[1] + '"' + (x[0] === cur ? ' aria-current="page"' : "") + ">" + ic(x[0]) + t(x[0]) + "</a>"; }).join("") + tree();
+  }
+  function vToday() {
+    var M = MARKETS[S.market], ds = days(), day = ds[S.dayIdx];
+    var h = '<div class="fx" aria-hidden="true"><div class="orb" style="width:260px;height:260px;left:-80px;top:-40px;background:rgba(79,209,197,.26)"></div><div class="orb" style="width:220px;height:220px;right:-90px;top:140px;background:rgba(122,167,255,.2);animation-delay:-5s"></div></div>';
+    h += '<div class="pad top row between" style="position:relative"><div class="row gap8"><button class="menu-btn" id="menu" aria-label="Open menu">' + ic("menu", 20) + "</button>" + LOGO + '<div class="brand">Baseload AI <span>Energy</span></div></div><button class="pill" id="lang" aria-label="' + t("lang") + '">' + (S.lang === "en" ? 'EN · <b style="color:#e6ebf5">TR</b>' : '<b style="color:#e6ebf5">EN</b> · TR') + "</button></div>";
+    h += '<div class="pad" style="position:relative;margin-top:18px"><a class="chip" href="#/markets"><span class="code">' + M.code + "</span>" + esc(M[S.lang]) + " · " + t("el") + ic("down", 14, 'style="color:#8d9ab5"') + "</a></div>";
+    h += '<div class="pad row gap8" style="position:relative;margin-top:16px"><span class="live"></span><span class="eyebrow">' + t("test") + "</span></div>";
+    if (!S.feed) { h += '<div class="pad" style="margin-top:24px;color:#8d9ab5;font-size:14px">' + (S.err ? t("fail") : t("loading")) + "</div>"; return h; }
+    h += '<div class="pad"><div class="today-grid"><div class="tg-a">';
+    h += '<div class="row between" style="margin-top:18px"><button class="ibtn" id="prev" aria-label="Previous day"' + (S.dayIdx >= ds.length - 1 ? " disabled" : "") + ">" + ic("left", 16) + "</button>" +
+      '<div style="text-align:center"><div style="font:600 15px var(--disp)">' + (day ? esc(fmtDay(day, true)) : "–") + '</div><div class="k">' + t("pub") + '</div></div><button class="ibtn" id="next" aria-label="Next day"' + (S.dayIdx <= 0 ? " disabled" : "") + ">" + ic("right", 16) + "</button></div>";
+    var segs = [["dm1", t("y")], ["d1", t("tm")]]; if (KIND[S.market].news) segs.push(["news", t("news")]);
+    h += '<div style="margin-top:12px"><div class="seg" role="tablist" style="grid-template-columns:repeat(' + segs.length + ',minmax(0,1fr))">' + segs.map(function (s) {
+      return '<button role="tab" data-seg="' + s[0] + '" aria-selected="' + (S.seg === s[0]) + '">' + s[1] + "</button>"; }).join("") + "</div></div>";
+    var p = postOf(day, S.seg);
+    h += '</div><div class="tg-b" style="margin-top:18px">';
+    if (!p) h += '<div class="empty">' + t("none") + "</div>";
+    else { var q = parse(txt(p)), tag = S.seg === "dm1" ? "D-1" : S.seg === "d1" ? "D+1" : t("news");
+      var mv = med(p);
+      if (p.day !== day) h += '<div class="k" style="margin:0 0 8px;color:#f6ad55">' + t("latest") + " " + esc(fmtDay(p.day)) + "</div>";
+      h += '<a class="pcard hero" href="#/post/' + encodeURIComponent(p.key) + '"><div class="sweep" aria-hidden="true"></div><div class="row between k"><span>' + esc(fmtDay(p.analysis_date)) + '</span><span style="color:' + (S.seg === "dm1" ? "#7aa7ff" : "#4fd1c5") + '">' + tag + '</span></div><div class="t" style="font:600 18px/1.3 var(--disp)">' + esc(q.hook) + '</div>' +
+        (mv && mv.src ? '<div class="media" style="margin-top:12px;border-radius:14px"><video src="' + BASE + mv.src + '" autoplay muted loop playsinline preload="metadata" aria-label="' + esc(q.hook) + '"></video></div>' : "") + "</a>";
+      h += '</div><div class="tg-c">';
+      h += '<div class="inline-post"><div class="body">' + q.body.split(/\n\n+/).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>" +
+        (q.meth ? "<details><summary>" + t("method") + ic("down", 16, 'style="color:#8d9ab5"') + "</summary><div>" + esc(q.meth) + "</div></details>" : "") +
+        (p.post_id ? '<a class="lbtn" target="_blank" rel="noopener" href="https://www.linkedin.com/feed/update/' + esc(p.post_id) + '/">' + t("li") + ic("ext", 14) + "</a>" : "") +
+        '<div class="note">' + t("disc") + "</div></div>";
+      if (S.seg === "news") h += '<a class="pcard" href="#/news" style="margin-top:8px"><div class="cta" style="margin:0">' + t("allnews") + "</div></a>"; }
+    return h + "</div></div></div>";
+  }
+  function vPost(key) {
+    var p = (S.feed || []).filter(function (i) { return i.key === key; })[0];
+    var h = '<div class="pad top row gap12"><a class="ibtn" href="#/" aria-label="' + t("back") + '">' + ic("left", 18) + "</a>";
+    if (!p) return h + '<div class="k">' + (S.feed ? t("none") : t("loading")) + "</div></div>";
+    var q = parse(txt(p)), md = med(p), M = MARKETS[p.country] || MARKETS.tr;
+    h += '<div style="flex:1"><div class="k">' + esc(M[S.lang]) + " · " + esc(fmtDay(p.analysis_date, true)) + '</div><div style="font:600 17px var(--disp)">' + esc(title((txt(p).split("\n")[0] || "").split("·").slice(1, 2).join("").trim()) || t("news")) + "</div></div></div>";
+    h += '<div class="pad"><h1 class="h1">' + esc(q.hook) + "</h1><div class=\"wide\" style=\"margin-top:16px\">";
+    if (md && md.src) h += '<div class="media" style="margin-top:0"><video src="' + BASE + md.src + '" poster="' + (md.poster ? BASE + md.poster : "") + '" autoplay muted loop playsinline preload="metadata"></video></div>';
+    h += '<div><div class="body" style="margin-top:0">' + q.body.split(/\n\n+/).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + "</div>";
+    if (q.meth) h += "<details><summary>" + t("method") + ic("down", 16, 'style="color:#8d9ab5"') + "</summary><div>" + esc(q.meth) + "</div></details>";
+    if (p.post_id) h += '<a class="lbtn" target="_blank" rel="noopener" href="https://www.linkedin.com/feed/update/' + esc(p.post_id) + '/">' + t("li") + ic("ext", 14) + "</a>";
+    return h + '<div class="note">' + t("disc") + "</div></div></div></div>";
+  }
+  function vMarkets() {
+    var h = '<div class="pad top mk"><h1 style="margin:0;font:700 26px var(--disp);letter-spacing:-.4px">' + t("markets") + '</h1><div class="k" style="font-size:13px;margin-top:4px">' + t("mk_sub") + "</div>";
+    h += '<label class="sr" for="mq">' + t("search") + '</label><div class="input" style="margin-top:16px">' + ic("search", 18, 'style="color:#8d9ab5"') + '<input id="mq" placeholder="' + t("search") + '" value="' + esc(S.q || "") + '"></div>';
+    h += '<div class="tags" style="margin-top:14px"><button aria-pressed="true">' + t("el") + "</button><button disabled>" + t("gas") + " · " + t("soon") + "</button><button disabled>" + t("carbon") + " · " + t("soon") + "</button></div>";
+    var q = (S.q || "").toLowerCase(), keys = Object.keys(MARKETS).filter(function (k) { var m = MARKETS[k]; return !q || (m.en + m.tr + m.code).toLowerCase().indexOf(q) >= 0; });
+    function row(k) { var m = MARKETS[k], pin = S.pins.indexOf(k) >= 0, n = (S.feed || []).filter(function (i) { return i.country === k; }).length;
+      return '<div class="mrow" style="margin-bottom:8px' + (k === S.market ? ";border-color:rgba(79,209,197,.5)" : "") + '"><button class="sel" data-m="' + k + '"><span class="code" style="width:34px;height:34px;font-size:11px">' + m.code + '</span><span style="flex:1"><span style="display:block;font-size:14px;font-weight:600">' + esc(m[S.lang]) + '</span><span class="k" style="font-size:12px">' + esc(m.src) + " · " + n + ' posts</span></span><span class="live-b">' + t("live") + "</span></button>" +
+        '<button class="ibtn" style="border:0" data-pin="' + k + '" aria-pressed="' + pin + '" aria-label="Pin ' + esc(m.en) + '">' + ic("star", 18, 'style="color:' + (pin ? "#4fd1c5" : "#8d9ab5") + '" fill="' + (pin ? "#4fd1c5" : "none") + '"') + "</button></div>"; }
+    var pinned = keys.filter(function (k) { return S.pins.indexOf(k) >= 0; }), rest = keys.filter(function (k) { return S.pins.indexOf(k) < 0; });
+    if (pinned.length) h += '<div class="sec" style="color:#4fd1c5">' + t("pinned") + "</div>" + pinned.map(row).join("");
+    if (rest.length) h += '<div class="sec">Europe</div>' + rest.map(row).join("");
+    return h + '<div class="empty" style="margin-top:16px;font-size:12px">' + t("more") + "</div></div>";
+  }
+  function vNews() {
+    var h = '<div class="pad top"><h1 style="margin:0;font:700 26px var(--disp);letter-spacing:-.4px">' + t("news") + '</h1><div class="k" style="font-size:13px;margin-top:4px">' + esc(MARKETS.tr[S.lang]) + " · " + t("news_sub") + "</div>";
+    if (!S.book) return h + '<div class="k" style="margin-top:20px">' + (S.err ? t("fail") : t("loading")) + "</div></div>";
+    var now = new Date(), ref = now.getUTCFullYear() * 12 + now.getUTCMonth();
+    function mo(s) { var a = s.split("-"); return +a[0] * 12 + (+a[1] - 1); }
+    function frame(x) { var s = mo(x.start), e = mo(x.end); if (e < ref) return "past";
+      var sp = { near: [ref, ref + 3], mid: [ref + 3, ref + 24], long: [ref + 24, ref + 600] }, best = "near", bv = -1;
+      Object.keys(sp).forEach(function (k) { var v = Math.max(0, Math.min(e + 1, sp[k][1]) - Math.max(s, sp[k][0])); if (v > bv) { bv = v; best = k; } }); return best; }
+    var tagName = {}; (S.book.tags || []).forEach(function (g) { tagName[g.id] = g[S.lang] || g.en; });
+    var all = (S.book.items || []).filter(function (x) { return x.kind === "news"; }).sort(function (a, b) { return a.first_seen < b.first_seen ? 1 : -1; });
+    var inF = all.filter(function (x) { return frame(x) === S.frame; }), counts = {};
+    inF.forEach(function (x) { (x.tags || []).forEach(function (g) { counts[g] = (counts[g] || 0) + 1; }); });
+    var tl = ["All"].concat(Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 7));
+    h += '<div class="seg" role="tablist" style="margin-top:16px">' + [["near", "near_s"], ["mid", "mid_s"], ["long", "long_s"]].map(function (f) {
+      return '<button role="tab" data-frame="' + f[0] + '" aria-selected="' + (S.frame === f[0]) + '" style="height:50px;line-height:1.25">' + t(f[0]) + '<span style="display:block;font-weight:400;font-size:10px;opacity:.8">' + t(f[1]) + "</span></button>"; }).join("") + "</div>";
+    h += '<div class="tags">' + tl.map(function (g) { return '<button data-tag="' + g + '" aria-pressed="' + (S.tag === g) + '">' + esc(g === "All" ? t("all") : (tagName[g] || g)) + "</button>"; }).join("") + "</div>";
+    var list = inF.filter(function (x) { return S.tag === "All" || (x.tags || []).indexOf(S.tag) >= 0; });
+    h += '<div class="ncards" style="margin-top:14px;display:flex;flex-direction:column;gap:8px">';
+    if (!list.length) h += '<div class="empty">' + t("nonews") + "</div>";
+    list.forEach(function (x) { var dir = x.direction || "flat", tone = dir === "up" ? "#f6ad55" : dir === "down" ? "#68d391" : "#8d9ab5";
+      var per = MON[S.lang][+x.start.slice(5, 7) - 1] + " " + x.start.slice(0, 4) + (x.start === x.end ? "" : " – " + MON[S.lang][+x.end.slice(5, 7) - 1] + " " + x.end.slice(0, 4));
+      h += '<div class="ncard"><div class="row between k" style="gap:8px"><span>' + esc(fmtDay(x.first_seen)) + " · " + esc((x.tags || []).map(function (g) { return tagName[g] || g; }).join(" · ")) + '</span><span style="color:' + tone + ';white-space:nowrap">' + t(dir) + "</span></div>" +
+        '<div style="font-size:14px;line-height:1.45;margin-top:6px">' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener" style="color:#e6ebf5">' : "") + esc(x[S.lang] || x.en) + (x.url ? "</a>" : "") + '</div><div class="k" style="margin-top:8px">' + t("overlaps") + " " + esc(per) + "</div></div>"; });
+    return h + "</div></div>";
+  }
+  function vAccount() {
+    return '<div class="pad top"><h1 style="margin:0;font:700 26px var(--disp);letter-spacing:-.4px">' + t("account") + "</h1>" +
+      '<div class="card" style="margin-top:18px;padding:16px"><div class="row between"><div style="font-weight:600">' + t("lang") + '</div><button class="pill" id="lang">' + (S.lang === "en" ? 'EN · <b style="color:#e6ebf5">TR</b>' : '<b style="color:#e6ebf5">EN</b> · TR') + "</button></div></div>" +
+      '<div class="card" style="margin-top:10px;padding:16px"><div style="font-weight:600">' + t("acc_code") + '</div><div class="k" style="font-size:13px;margin-top:4px">' + t("acc_soon") + "</div></div>" +
+      '<div class="note" style="margin-top:18px">' + t("about") + "</div></div>";
+  }
 
-<footer class="foot"><b>Baseload AI Energy</b> · <span data-i="f.t">Open data from EPİAŞ, Elexon, NESO and Open-Meteo. Not trading advice.</span></footer>
-<script src="assets/energy.js"></script>
+  // ---- router ----
+  function render() {
+    var r = location.hash.replace(/^#\/?/, ""), html, tab = "today";
+    if (r.indexOf("go/") === 0) { var g = r.split("/"); if (MARKETS[g[1]]) { S.market = g[1]; ls("bae-market", g[1]); S.seg = g[2] || "d1"; S.dayIdx = 0; } location.replace("#/"); return; }
+    if (r.indexOf("post/") === 0) html = vPost(decodeURIComponent(r.slice(5)));
+    else if (r === "markets") { html = vMarkets(); tab = "markets"; }
+    else if (r === "news") { html = vNews(); tab = "news"; }
+    else if (r === "account") { html = vAccount(); tab = "account"; }
+    else html = vToday();
+    document.documentElement.lang = S.lang;
+    $app.innerHTML = '<div class="view">' + html + "</div>"; tabs(tab);
+    bind();
+  }
+  function on(id, f) { var e = document.getElementById(id); if (e) e.onclick = f; }
+  function bind() {
+    on("menu", openDrawer);
+    on("lang", function () { S.lang = S.lang === "en" ? "tr" : "en"; ls("bae-lang", S.lang); render(); });
+    on("prev", function () { S.dayIdx++; render(); });
+    on("next", function () { S.dayIdx = Math.max(0, S.dayIdx - 1); render(); });
+    $app.querySelectorAll("[data-seg]").forEach(function (b) { b.onclick = function () { S.seg = b.dataset.seg; render(); }; });
+    $app.querySelectorAll("[data-frame]").forEach(function (b) { b.onclick = function () { S.frame = b.dataset.frame; S.tag = "All"; render(); }; });
+    $app.querySelectorAll("[data-tag]").forEach(function (b) { b.onclick = function () { S.tag = b.dataset.tag; render(); }; });
+    $app.querySelectorAll("[data-m]").forEach(function (b) { b.onclick = function () { S.market = b.dataset.m; ls("bae-market", S.market); S.dayIdx = 0; S.seg = "d1"; location.hash = "#/"; }; });
+    $app.querySelectorAll("[data-pin]").forEach(function (b) { b.onclick = function () { var k = b.dataset.pin, i = S.pins.indexOf(k); if (i >= 0) S.pins.splice(i, 1); else S.pins.push(k); ls("bae-pins", S.pins.join(",")); render(); }; });
+    var mq = document.getElementById("mq"); if (mq) mq.oninput = function () { S.q = mq.value; var pos = mq.selectionStart; render(); var n = document.getElementById("mq"); n.focus(); n.setSelectionRange(pos, pos); };
+  }
+  window.addEventListener("hashchange", function () { window.scrollTo(0, 0); render(); });
+  render();
+})();
+</script>
 </body>
 </html>
